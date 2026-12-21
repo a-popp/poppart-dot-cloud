@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "integrations": {
+    "github-mcp-server": {
+      "blockedTools": [
+        "delete_repository"
+      ],
+      "repositoryScope": "a-popp/poppart-dot-cloud"
+    },
+    "digitalocean-apps": {
+      "blockedTools": [
+        "apps-delete"
+      ]
+    },
+    "namecheap-connector": {
+      "blockedTools": [
+        "dns_records_delete"
+      ],
+      "executorTools": [
+        "catalog_execute_read",
+        "catalog_execute_write",
+        "catalog_execute_sensitive_write"
+      ],
+      "nestedToolInputKey": "tool"
+    }
+  }
+}
