@@ -16,14 +16,16 @@
       "transport": "http",
       "disabledTools": [
         "apps-delete"
-      ]
+      ],
+      "oauthResource": "https://apps.mcp.digitalocean.com"
     },
     "namecheap-connector": {
       "url": "https://connector-mcp.namecheap.com/mcp",
       "transport": "http",
       "disabledTools": [
         "dns_records_delete"
-      ]
+      ],
+      "oauthResource": "https://connector-mcp.namecheap.com/"
     }
   }
 }
