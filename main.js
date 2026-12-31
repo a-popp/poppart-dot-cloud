@@ -90,10 +90,20 @@
 			return;
 		}
 
-		const address = `${user}@${domain}`;
-		const target = `mailto:${address}?subject=${encodeURIComponent(
-			subject
-		)}&body=${encodeURIComponent("Hi Alex,\r\n\r\n")}`;
+		const safeUser = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(user) ? user : null;
+		const safeDomain = /^(?=.{1,253}$)(?:[A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,63}$/.test(domain)
+			? domain
+			: null;
+		if (!safeUser || !safeDomain) {
+			return;
+		}
+
+		const address = `${safeUser}@${safeDomain}`;
+		const params = new URLSearchParams({
+			subject,
+			body: "Hi Alex,\r\n\r\n",
+		});
+		const target = `mailto:${address}?${params.toString()}`;
 
 		link.addEventListener("click", () => {
 			window.location.href = target;
